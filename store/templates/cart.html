@@ -1,0 +1,119 @@
+{% extends "layout/base.html" %}
+{% block title %}Cart | PharmacyX{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-center mb-5 fw-bold text-info">🛒 Your Cart</h2>
+
+    {% if items %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card glass-card p-4 shadow-lg">
+                <table class="table table-borderless align-middle text-white">
+                    <thead>
+                        <tr class="text-info">
+                            <th scope="col">Product</th>
+                            <th scope="col">Price (Rs)</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr class="border-bottom border-secondary">
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="rounded" style="width:60px; height:60px; object-fit:cover;">
+                                    {% endif %}
+                                    <span>{{ item.product.name }}</span>
+                                </div>
+                            </td>
+                            <td>Rs {{ item.product.price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>Rs {{ item.get_total }}</td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="fw-bold text-info">
+                            <td colspan="2">Total Items</td>
+                            <td colspan="2">{{ order.get_cart_items }}</td>
+                        </tr>
+                        <tr class="fw-bold text-info">
+                            <td colspan="2">Total Price</td>
+                            <td colspan="2">Rs {{ order.get_cart_total }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="text-end mt-4">
+                    <a href="{% url 'home' %}" class="btn btn-outline-info me-2">Continue Shopping</a>
+                    <a href="#" class="btn btn-info">Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center text-warning mt-5">
+        <h4>Your cart is empty 😔</h4>
+        <a href="{% url 'home' %}" class="btn btn-neon mt-3">Go Shop</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* Glass card styling */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 15px 35px rgba(0, 242, 254, 0.3);
+}
+
+/* Table styling */
+table {
+    color: #fff;
+}
+
+table thead th {
+    border-bottom: 2px solid rgba(0,242,254,0.5);
+}
+
+table tbody tr {
+    transition: background 0.3s ease;
+}
+
+table tbody tr:hover {
+    background: rgba(0, 242, 254, 0.1);
+}
+
+/* Buttons */
+.btn-info {
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    border: none;
+    color: #000;
+    font-weight: 600;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+}
+
+.btn-outline-info {
+    border: 1px solid #00f2fe;
+    color: #00f2fe;
+}
+
+.btn-outline-info:hover {
+    background: #00f2fe;
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+</style>
+{% endblock %}

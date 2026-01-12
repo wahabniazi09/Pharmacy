@@ -1,0 +1,68 @@
+{% extends "layout/base.html" %}
+{% block title %}Update Medicine | PharmacyX{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center">
+  <div class="col-md-6">
+    <div class="glass-card p-4">
+
+      <h3 class="text-center text-info mb-4">✏️ Update Medicine</h3>
+
+      <form method="POST" enctype="multipart/form-data" class="glass-form">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <input
+            type="text"
+            name="m_name"
+            class="form-control"
+            placeholder="Medicine Name"
+            value="{{ medicine.name }}"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <textarea
+            name="m_dec"
+            class="form-control"
+            rows="3"
+            placeholder="Description"
+          >{{ medicine.description }}</textarea>
+        </div>
+
+        <div class="mb-3">
+          <input
+            type="number"
+            name="m_price"
+            class="form-control"
+            placeholder="Price"
+            value="{{ medicine.price }}"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="small text-info">Change Image (optional)</label>
+          <input type="file" name="m_img" class="form-control" />
+        </div>
+
+        {% if medicine.image %}
+        <div class="text-center mb-3">
+          <img
+            src="{{ medicine.image.url }}"
+            class="img-fluid rounded"
+            style="max-height: 180px"
+          />
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-neon w-100 fw-bold">
+          Update Medicine
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
